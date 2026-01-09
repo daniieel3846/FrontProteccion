@@ -1,24 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import SolicitudList from "./components/SolicitudList";
+import CreateSolicitud from "./components/CreateSolicitud";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div>
+        <h1>Gestión de Solicitudes</h1>
+        <nav className="container mt-3">
+          <Link to="/listar" className="btn btn-primary me-2">
+            Ver Lista
+          </Link>
+          <Link to="/crear" className="btn btn-success">
+            Crear Solicitud
+          </Link>
+        </nav>
+        <Routes>
+          <Route path="/listar" element={<SolicitudList />} />
+          <Route path="/crear" element={<CreateSolicitud />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
